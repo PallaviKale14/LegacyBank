@@ -1,0 +1,11 @@
+target/
+*.class
+*.war
+*.log
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
