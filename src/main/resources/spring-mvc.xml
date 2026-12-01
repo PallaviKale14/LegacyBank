@@ -16,6 +16,10 @@
         <constructor-arg ref="customerService"/>
     </bean>
 
+    <bean id="accountController" class="com.legacybank.controller.AccountController">
+        <constructor-arg ref="accountService"/>
+    </bean>
+
     <bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
         <property name="mappings">
             <props>

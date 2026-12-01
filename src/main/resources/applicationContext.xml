@@ -7,10 +7,20 @@
     <bean id="healthService" class="com.legacybank.service.impl.HealthServiceImpl"/>
 
     <!-- Oracle DataSource and Hibernate SessionFactory configuration are pending.
-         Inject a SessionFactory into this DAO when database configuration is available. -->
+         Inject a SessionFactory into these DAOs when database configuration is available. -->
     <bean id="customerDAO" class="com.legacybank.dao.impl.CustomerDAOImpl"/>
+    <bean id="accountDAO" class="com.legacybank.dao.impl.AccountDAOImpl"/>
 
     <bean id="customerService" class="com.legacybank.service.impl.CustomerServiceImpl">
         <constructor-arg ref="customerDAO"/>
+    </bean>
+
+    <bean id="accountNumberGenerator"
+          class="com.legacybank.service.impl.UuidAccountNumberGenerator"/>
+
+    <bean id="accountService" class="com.legacybank.service.impl.AccountServiceImpl">
+        <constructor-arg ref="accountDAO"/>
+        <constructor-arg ref="customerDAO"/>
+        <constructor-arg ref="accountNumberGenerator"/>
     </bean>
 </beans>
